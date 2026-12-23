@@ -401,3 +401,8 @@ main.article { margin: 0 auto; }
 .guide-cards strong { display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: var(--s1); }
 .guide-cards span { color: var(--muted); font-size: 0.95rem; }
 .updated { font-size: 0.85rem; color: var(--muted); margin-top: var(--s6); }
+
+/* Liens vers les guides sous le résultat du simulateur */
+.result-guides { font-size: .9rem; margin: 1rem 0 0; color: #B9CEC5; }
+.result-guides a { color: #F3F6F4; text-decoration: underline; text-underline-offset: 2px; }
+.result-guides a:hover { color: #E9B949; }

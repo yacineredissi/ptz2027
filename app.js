@@ -65,6 +65,7 @@
     };
     const r = window.calculerPTZ(input);
     window.ptzResume = resume(input, r);
+    renderGuides(input.operation);
 
     $("result-ok").hidden = !r.eligible;
     $("result-ko").hidden = r.eligible;
@@ -94,6 +95,30 @@
       lastKey = "";
     }
 
+  }
+
+  // Liens vers les guides sous le résultat, selon le type de logement choisi
+  const GUIDES = {
+    neuf_individuel: ["/guides/ptz-maison-neuve", "PTZ maison neuve"],
+    ancien_travaux: ["/guides/ptz-ancien", "PTZ dans l'ancien"],
+  };
+  let lastGuide = null;
+  function renderGuides(operation) {
+    const g = GUIDES[operation] || null;
+    if (g === lastGuide) return;
+    lastGuide = g;
+    const p = $("r-guides");
+    if (!p) return;
+    p.textContent = "Comprendre votre résultat : ";
+    const liens = [["/guides/montant-ptz", "montant du PTZ par zone"], ["/guides/plafonds-ptz", "plafonds de revenus"]];
+    if (g) liens.unshift(g);
+    liens.forEach(([href, txt], i) => {
+      if (i) p.appendChild(document.createTextNode(" · "));
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = txt;
+      p.appendChild(a);
+    });
   }
 
   // Résumé de la simulation, transmis à Calendly (question « Votre projet ») et à Tally
