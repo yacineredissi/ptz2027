@@ -6,6 +6,10 @@
  * Sources : service-public.gouv.fr (fiche F10871, vérifiée le 15/09/2026),
  * articles D31-10-2 et suivants du Code de la construction et de l'habitation.
  *
+ * À intégrer après promulgation de la loi de finances 2027 (texte définitif n° 413,
+ * adopté le 18/12/2026, Conseil constitutionnel saisi le 21/12/2026) : art. 17 PTZ
+ * parentalité, art. 19 outre-mer, art. 20 ancien moins de 35 ans, art. 22 fin 2030.
+ *
  * Pour mettre à jour le barème, ne modifier que ce fichier.
  */
 const PTZ_RULES = {
