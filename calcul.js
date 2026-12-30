@@ -56,14 +56,14 @@
 
     if (input.proprietaireRecent) {
       res.raisons.push(
-        "Le PTZ est réservé aux personnes qui n'ont pas été propriétaires de leur résidence principale dans les 2 dernières années (sauf cas particuliers : invalidité, catastrophe naturelle, usufruit…)."
+        "Le PTZ est réservé aux personnes qui n'ont pas été propriétaires de leur résidence principale dans les 2 dernières années (sauf cas particuliers : invalidité, catastrophe naturelle, usufruit…). La loi de finances 2027, pas encore promulguée, prévoit une exception pour les parents d'un enfant à naître ou de moins de 3 ans."
       );
     }
 
     if (operation === "ancien_travaux") {
       if (!RULES.ancienZones.includes(zone)) {
         res.raisons.push(
-          "Dans l'ancien, le PTZ n'est accessible qu'en zone B2 ou C."
+          "Dans l'ancien, le PTZ n'est accessible qu'en zone B2 ou C. La loi de finances 2027, pas encore promulguée, prévoit de l'ouvrir aux autres zones si tous les emprunteurs ont moins de 35 ans, pour les offres émises à partir du 1er avril 2027."
         );
       }
       if (travaux < coutTotal * RULES.ancienPartTravauxMin) {
